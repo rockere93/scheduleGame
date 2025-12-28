@@ -1,26 +1,29 @@
 import js from "@eslint/js";
 import globals from "globals";
 import { defineConfig } from "eslint/config";
+import prettierPlugin from "eslint-plugin-prettier";
 
 export default defineConfig([
   {
     files: ["**/*.{js,mjs,cjs}"],
-    plugins: { js },
+    plugins: {
+      js,
+      prettier: prettierPlugin
+    },
     extends: ["js/recommended"],
     languageOptions: {
       globals: {
-        ...globals.browser,  // Браузерные глобальные переменные
-        ...globals.node,     // Node.js глобальные переменные (для конфигов)
+        ...globals.browser,
+        ...globals.node,
       },
       ecmaVersion: "latest",
       sourceType: "module"
     },
     rules: {
-      // Ваши правила...
-      "no-console": ["warn", { allow: ["warn", "error"] }],
       "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
       "no-var": "error",
-      "prefer-const": "error"
+      "prefer-const": "error",
+      "prettier/prettier": "warn"
     }
   }
 ]);

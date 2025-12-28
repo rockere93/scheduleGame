@@ -1,0 +1,26 @@
+.incoming-task {
+  padding: 20px;
+}
+
+.incoming-task_list {
+  list-style: none;
+}
+
+.incoming-task_item {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  min-width: 200px;
+  padding: 5px;
+  background-color: rgb(9, 141, 36);
+  cursor: pointer;
+
+  &:nth-child(2n) {
+    background-color: rgb(255, 146, 146);
+  }
+
+  &:nth-child(3n) {
+    background-color: rgb(102, 232, 249);
+  }
+}
